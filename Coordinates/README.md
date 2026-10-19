@@ -11,3 +11,15 @@ La resolución actual (definida por la variable **res**) es 0.01 (aproximadament
 ### Archivo de salida
 
 **Chile_terrestre_correcto.tif** es un raster con valores 1 para tierra y 0 para el océano. 
+
+## eliminar_na_coordenadas.py
+
+**Descripción:** Separa los registros de ocurrencias en dos tablas TSV, según si presentan coordenadas completas o si les falta una o ambas coordenadas (decimalLongitude, decimalLatitude). Además, genera un resumen con la cantidad de ocurrencias en cada categoría.
+
+**ruta:** Ruta del archivo TSV original que contiene las ocurrencias.
+
+**Archivos de salida**
+
+**ocurrencias_x_con_coordenadas.tsv:** Registros con latitud y longitud disponibles.
+
+**ocurrencias_x_sin_coordenadas.tsv:** Registros con al menos una coordenada faltante.
