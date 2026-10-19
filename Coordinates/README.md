@@ -14,7 +14,7 @@ La resolución actual (definida por la variable **res**) es 0.01 (aproximadament
 
 ## eliminar_na_coordenadas.py
 
-**Descripción:** Separa los registros de ocurrencias en dos tablas TSV, según si presentan coordenadas completas o si les falta una o ambas coordenadas (decimalLongitude, decimalLatitude). Además, genera un resumen con la cantidad de ocurrencias en cada categoría.
+**Descripción:** Separa los registros de ocurrencias en dos tablas TSV, según si presentan coordenadas completas o si les falta una o ambas coordenadas (decimalLongitude, decimalLatitude). Además, genera un resumen con la cantidad de ocurrencias en cada categoría. Esto es importante hacerlo antes de correr cleanCoordinates.R, ya que las ocurrencias deben tener todas ambas coordenadas. 
 
 **ruta:** Ruta del archivo TSV original que contiene las ocurrencias.
 
