@@ -11,34 +11,35 @@ def guardar_tsv(archivo_df, ruta, nombre):
         index=False
     )
 
-def revisar_reino(archivo_sel, reino, columna):
+def revisar_taxon(archivo_sel, taxon, columna):
 
     df = pd.read_csv(archivo_sel, sep="\t", low_memory=False)
 
-    df_plantae = df[df[columna] == reino]
+    df_revisado = df[df[columna] == taxon]
 
-    return df_plantae
+    return df_revisado
 
-#carpeta_tsv_completo = Path("/Users/madiarenas/Dropbox/Mac/Desktop/Uc_Materia/Semestre_10/Practica_profesional/EBVs/ej_completo_final_tsv")
-#archivo_ocurrencia = glob.glob(os.path.join(carpeta_tsv_completo, "df_ocurrencias_completo*.tsv"))
-
-carpeta_tsv_completo = Path("/home/magdalena.arenas/Desktop/data_tsv")
+carpeta_tsv_completo = Path("/Users/madiarenas/Dropbox/Mac/Desktop/Uc_Materia/Semestre_10/Practica_profesional/trabajo_bon_chile/flujo_ordenado_filtro")
 archivo_ocurrencia = glob.glob(os.path.join(carpeta_tsv_completo, "df_ocurrencias_tot_*.tsv"))
+carpeta_guardar = Path("/Users/madiarenas/Dropbox/Mac/Desktop/Uc_Materia/Semestre_10/Practica_profesional/trabajo_bon_chile/flujo_ordenado_filtro/final_tsv")
 
 print("Ocurrencias:", archivo_ocurrencia)
 
-plantae = []
+grupo = []
+nombre_taxon = "Plantae"
+columna_taxonomica = "kingdom"
 
 for archivo in archivo_ocurrencia:
 
-    plantas_sel = revisar_reino(archivo, "Aves", "class")
-    plantae.append(plantas_sel)
+    grupo_sel = revisar_taxon(archivo, nombre_taxon, columna_taxonomica)
+    grupo.append(grupo_sel)
 
-    print(plantas_sel)
+    print(grupo_sel)
 
-plantae_total = pd.concat(plantae, axis=0, ignore_index=True,)
+grupo_total = pd.concat(grupo, axis=0, ignore_index=True,)
 
-print(plantae_total)
+print(grupo_total)
 
-guardar_tsv(plantae_total, carpeta_tsv_completo, "ocurrencias_aves.tsv")
+nombre_archivo = f"ocurrencias_{nombre_taxon.lower().replace(' ', '_')}.tsv"
+guardar_tsv(grupo_total, carpeta_guardar, nombre_archivo)
 

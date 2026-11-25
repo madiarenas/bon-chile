@@ -41,8 +41,8 @@ def guardar_tsv(archivo_df, ruta, nombre):
         index=False
     )
 
-carpeta_tsv_final = Path("/home/magdalena.arenas/Desktop/data_tsv") #Aqui se guardan los archivos tsv armados
-carpeta_principal = Path("/home/magdalena.arenas/Desktop/v2/results") #esta es la carpeta que tiene los archivos que se revisan
+carpeta_tsv_final = Path("/Users/madiarenas/Dropbox/Mac/Desktop/Uc_Materia/Semestre_10/Practica_profesional/trabajo_bon_chile/flujo_ordenado_filtro")#Path("/home/magdalena.arenas/Desktop/data_tsv") #Aqui se guardan los archivos tsv armados
+carpeta_principal = Path("/Users/madiarenas/Dropbox/Mac/Desktop/Uc_Materia/Semestre_10/Practica_profesional/trabajo_bon_chile/EBVs/ej_jsons")#Path("/home/magdalena.arenas/Desktop/v2/results") #esta es la carpeta que tiene los archivos que se revisan
 carpetas_merged = list(carpeta_principal.rglob("merged.json"))
 #HAY QUE GUARDAR ESTA LISTA YA QUE TIENE EL ORDEN!
 
@@ -50,7 +50,7 @@ carpetas_merged = list(carpeta_principal.rglob("merged.json"))
 print("Total especies encontradas:", len(carpetas_merged))
 #print(carpetas_merged)
 
-num_especies = 500 #numero de especies por archivo grande .tsv
+num_especies = 2 #500 #numero de especies por archivo grande .tsv
 contador = 0 #numero de archivo generandose pafra una carpeta, en 0 se reinicia
 contador_tsv_finales = 0 #total de archivos que van hechos
 num_revision_total = 0 #total de especies que van revisados
@@ -257,7 +257,7 @@ for archivo in carpetas_merged[inicio_revision:]:
     ) 
 
     if len(df_profile_coverage.columns) != 0:
-        if "canonicalName" not in df_profile_coverage.columns:
+        if "canonicalName" not in df_profile_coverage.columns: #se mantiene canonical_name en este df para mantener la informacion pero no para usar como llave
             df_profile_coverage.insert(0, "canonicalName", canonical_name)
         if "speciesKey" not in df_profile_coverage.columns:
             df_profile_coverage.insert(0, "speciesKey", species_key)
@@ -323,12 +323,13 @@ for archivo in carpetas_merged[inicio_revision:]:
     df_datasets = pd.json_normalize(datasets_sin_taxonomic) #asi hago con una lista de jsons un data frame, cada uno se vuelve una fila, y no incluye columnas extras de la taxonomía que falla
     df_datasets = columnas_padre_null(df_datasets) #con esto se limpia las columnas extra erroneas, hay que hacer este paso con todas las tablas 
 
+    """ #esta llave ya no se requiere en el df de datasets
     if len(df_datasets.columns) != 0:
         if "canonicalName" not in df_datasets.columns:
             df_datasets.insert(0, "canonicalName", canonical_name) #con esto se copia el mismo valor en toda la columna en la pos 0, y ahi mismo se inserta la columna en pos 0
         if "speciesKey" not in df_datasets.columns:
             df_datasets.insert(0, "speciesKey", species_key)
-
+    """
 
     #Hasta este punto se logra realizar la tabla de los datasets correctamente según las pruebas realizadas
 
@@ -367,12 +368,13 @@ for archivo in carpetas_merged[inicio_revision:]:
     elif len(lista_tablas_taxonomic) == 0:
         df_taxonomic_coverage = pd.DataFrame()
 
+    """ #esta llave ya no se requiere en el df del taxonomic coverage
     if len(df_taxonomic_coverage.columns) != 0:
         if "canonicalName" not in df_taxonomic_coverage.columns:
             df_taxonomic_coverage.insert(0, "canonicalName", canonical_name) #con esto se copia el mismo valor en toda la columna en la pos 0, y ahi mismo se inserta la columna en pos 0
         if "speciesKey" not in df_taxonomic_coverage.columns:
             df_taxonomic_coverage.insert(0, "speciesKey", species_key)
-
+    """
 
     #print(df_taxonomic_coverage)
 
@@ -387,8 +389,8 @@ for archivo in carpetas_merged[inicio_revision:]:
     df_ocurrencias = pd.json_normalize(ocurrencias)
 
     if len(df_ocurrencias.columns) != 0:
-        if "canonicalName" not in df_ocurrencias.columns:
-                df_ocurrencias.insert(0, "canonicalName", canonical_name)
+        #if "canonicalName" not in df_ocurrencias.columns: #ya no se usa canonical name como llave
+                #df_ocurrencias.insert(0, "canonicalName", canonical_name)
 
         if "speciesKey" not in df_ocurrencias.columns:
             df_ocurrencias.insert(0, "speciesKey", species_key)
@@ -396,10 +398,10 @@ for archivo in carpetas_merged[inicio_revision:]:
     #print(df_ocurrencias.columns)
     #print(df_ocurrencias)
     #************************
-    #Asegurarme que "speciesKey" tenga el mismo formato para todos
+    #Asegurarme que "speciesKey" tenga el mismo formato para los df de profile+coverage y el df de las ocurrencias
     #************************
 
-    tablas = [df_profile_coverage, df_datasets, df_taxonomic_coverage, df_ocurrencias]
+    tablas = [df_profile_coverage, df_ocurrencias]
 
     for df in tablas:
         if "speciesKey" in df.columns:
@@ -435,8 +437,8 @@ if contador != 0: #esto significa que quedaron df por guardarse en un archivo .t
         contador_tsv_finales += 1
         df_profile_coverage_tot = concat_df(list_profile_coverage) # ahora esta tabla tiene a df_normalizada_cov_dec_tot dentro
         #df_normalizada_cov_dec_tot = concat_df(list_normalizada_cov_dec) 
-        df_datasets_tot = concat_df(list_datasets)
-        df_taxonomic_coverage_tot = concat_df(list_taxonomic_coverage)
+        df_datasets_tot = concat_df(list_datasets).astype("string").fillna("").drop_duplicates() #de esta forma se eviatn filas duplicadas 
+        df_taxonomic_coverage_tot = concat_df(list_taxonomic_coverage).astype("string").fillna("").drop_duplicates()#de esta forma se eviatn filas duplicadas
         df_ocurrencias_tot = concat_df(list_ocurrencias)
 
         guardar_tsv(df_profile_coverage_tot, carpeta_tsv_final, f"df_profile_coverage_tot_{contador_tsv_finales}.tsv") # ahora este .tsv tiene a df_normalizada_cov_dec_tot dentro
@@ -446,19 +448,7 @@ if contador != 0: #esto significa que quedaron df por guardarse en un archivo .t
         guardar_tsv(df_ocurrencias_tot, carpeta_tsv_final, f"df_ocurrencias_tot_{contador_tsv_finales}.tsv")
 
     
-"""
-df_profile_coverage.to_csv("profile_cov_prueba1.tsv", sep="\t", index=False)
-df_normalizada_cov_dec.to_csv("normalizada_cov_dec_prueba1.tsv", sep="\t", index=False)
-df_datasets.to_csv("datasets_prueba1.tsv", sep="\t", index=False)
-df_taxonomic_coverage.to_csv("taxonomic_cov_prueba1.tsv", sep="\t", index=False)
-df_ocurrencias.to_csv("occurrences_prueba1.tsv", sep="\t", index=False)
 
-df_profile_coverage.to_csv("profile_cov_prueba1.csv", index=False)
-df_normalizada_cov_dec.to_csv("normalizada_cov_dec_prueba1.csv", index=False)
-df_datasets.to_csv("datasets_prueba1.csv", index=False)
-df_taxonomic_coverage.to_csv("taxonomic_cov_prueba1.csv", index=False)
-df_ocurrencias.to_csv("occurrences_prueba1.csv", index=False)
-"""
 #Hasta aquí se forman correctamente las tablas junto con las columnas, pero si es que las columnas por las que llamo existen. 
 
 
