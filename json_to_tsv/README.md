@@ -147,28 +147,6 @@ Para saber donde están los archivos que se usarán se debe poner la ruta en **c
 
 ## separacion_taxa.py
 
-
-**Objetivo:** Generar una tabla según un grupo taxonómico
-
-
-**Descripción:** Filtra los archivos TSV de ocurrencias según una categoría taxonómica determinada (reino, filo, clase, orden, familia, etc.). Permite seleccionar un taxón específico y generar un archivo TSV con todas las ocurrencias que cumplen el criterio.
-
-
-**carpeta_tsv_completo:** Directorio que contiene los archivos TSV de ocurrencias y donde se guarda el resultado.
-
-
-### Funciones principales:
-
-
-**guardar_tsv(archivo_df, ruta, nombre):** Guarda un DataFrame (archivo_df) en formato .tsv se puede indicar la carpeta en la que se desea guardar (ruta) y el nombre del archivo.tsv (nombre)
-
-
-**revisar_reino(archivo_sel, reino, columna):** Lee un archivo TSV y filtra las ocurrencias cuyo valor en la columna taxonómica seleccionada coincide con el taxón indicado. **columna** es el nombre de la columna utilizada para realizar el filtrado (kingdom, phylum, class, order, family, etc.). **reino** es el valor taxonómico que se desea seleccionar según la columna (no necesariamente será el nombre de un reino). 
- esto es lo que llevaba pero creo que hay que actualizarlo un poco
-
-…
-## `separacion_taxa.py`
-
 **Objetivo:** Generar una tabla con las ocurrencias de un grupo taxonómico seleccionado.
 
 **Descripción:** Filtra los archivos TSV de ocurrencias generados por `json_to_tsv.py` y reúne en un solo archivo los registros que coinciden con el taxón indicado. Por ejemplo, para seleccionar las aves, se utiliza `columna_taxonomica = "class"` y `nombre_taxon = "Aves"`.
