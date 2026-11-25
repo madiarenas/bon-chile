@@ -96,7 +96,7 @@ La columna `speciesKey` permite relacionar las ocurrencias con la tabla `profile
 
 Para mayor información sobre las columnas de GBIF: https://techdocs.gbif.org/en/data-use/download-formats
 
-### Reanudación del procesamiento
+### Reanudación
 
 En la primera ejecución, el script guarda el orden de los archivos de entrada en `rutas.txt`, dentro de `carpeta_tsv_final`. Al volver a ejecutarlo, utiliza esa lista y el número del último TSV de ocurrencias generado para determinar desde dónde continuar. Para retomar una ejecución, se deben conservar `rutas.txt`, las rutas de los JSON, los lotes ya generados y el mismo valor de `num_especies`.
 
