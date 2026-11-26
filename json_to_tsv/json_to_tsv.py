@@ -41,8 +41,8 @@ def guardar_tsv(archivo_df, ruta, nombre):
         index=False
     )
 
-carpeta_tsv_final = Path("/Users/madiarenas/Dropbox/Mac/Desktop/Uc_Materia/Semestre_10/Practica_profesional/trabajo_bon_chile/flujo_ordenado_filtro")#Path("/home/magdalena.arenas/Desktop/data_tsv") #Aqui se guardan los archivos tsv armados
-carpeta_principal = Path("/Users/madiarenas/Dropbox/Mac/Desktop/Uc_Materia/Semestre_10/Practica_profesional/trabajo_bon_chile/EBVs/ej_jsons")#Path("/home/magdalena.arenas/Desktop/v2/results") #esta es la carpeta que tiene los archivos que se revisan
+carpeta_tsv_final = Path("/home/magdalena.arenas/Desktop/orden_correcto_filtrado/json_to_tsv_dfs1") #Aqui se guardan los archivos tsv armados
+carpeta_principal = Path("/home/magdalena.arenas/Desktop/v2/results") #esta es la carpeta que tiene los archivos que se revisan
 carpetas_merged = list(carpeta_principal.rglob("merged.json"))
 #HAY QUE GUARDAR ESTA LISTA YA QUE TIENE EL ORDEN!
 
