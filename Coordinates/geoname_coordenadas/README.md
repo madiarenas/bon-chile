@@ -15,7 +15,7 @@ Ambos archivos de salida se guardan con columnas separadas por tabulaciones.
 
 ## Archivos
 
-### chile_geonames.csv
+### revision_chile_geonames.csv
 
 Este archivo contiene la información del lugar, nombre, región, provincia, comuna junto a las coordenadas de Chile. 
 
@@ -33,7 +33,7 @@ Estas tres planillas permiten asociar los códigos administrativos de GeoNames c
 
 Para comparar los códigos, el script los expresa con dos dígitos para la región, tres para la provincia y cinco para la comuna, conservando los ceros iniciales. Por ejemplo, el código comunal `01101` corresponde a Iquique.
 
-## `chile_geonames.py`
+## `revision_chile_geonames.py`
 
 **Objetivo:** Identificar nombres de lugares repetidos en GeoNames de Chile y calcular coordenadas promedio para los registros que comparten nombre, región, provincia y comuna, pero tienen coordenadas distintas.
 
