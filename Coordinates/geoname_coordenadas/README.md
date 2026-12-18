@@ -1,4 +1,4 @@
-** Geoname Coordenadas 
+**Geoname Coordenadas 
 
 Esta carpeta contiene los scripts utilizados para asociar ocurrencias que no tienen coordenadas, con coordenadas que se pueden asociar a la descripción del lugar geográfico en el cual fueron documentadas 
 
