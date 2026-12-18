@@ -2,7 +2,7 @@
 
 Esta carpeta contiene el script utilizado para revisar los nombres científicos asociados a las ocurrencias, comparándolos con una referencia taxonómica disponible a través de GBIF.
 
-## `NOMBRE_DEL_SCRIPT.R`
+## `rgbif_filtro.R`
 
 **Objetivo:** Revisar la consistencia de los nombres científicos de las ocurrencias del reino Plantae, comparándolos con GBIF Backbone Taxonomy y, cuando no existe una coincidencia exacta, con Encyclopedia of Life (EOL).
 
